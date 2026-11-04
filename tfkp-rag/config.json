@@ -1,0 +1,125 @@
+{
+  "_README": "Итоговая конфигурация = корень файла. presets.* накладываются поверх (--preset NAME). Параметры генерации и тайм-аут берутся из runtime.json (путь относительно config.json). Ревизии моделей: python scripts/pin_revisions.py config.json",
+  "index": {
+    "math_norm": true,
+    "window_min_chars": 160,
+    "window_max_chars": 900
+  },
+  "models": {
+    "embedding": {
+      "enabled": true,
+      "name": "intfloat/multilingual-e5-base",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: ",
+      "batch_size": 32,
+      "max_seq_length": 512
+    },
+    "reranker": {
+      "enabled": true,
+      "name": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "max_length": 512
+    },
+    "tokenizer": {
+      "name": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    }
+  },
+  "retrieval": {
+    "use_dense": true,
+    "use_reranker": true,
+    "option_queries": true,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "topk_per_query": 40,
+    "rrf_k": 60,
+    "w_bm25": 1.0,
+    "w_dense": 1.0,
+    "rerank_top": 32,
+    "ctx_blocks": 4,
+    "neighbors_for_top": 0,
+    "ref_expansion": true,
+    "max_ref_blocks": 1,
+    "keep_after_research": 4,
+    "new_after_research": 4,
+    "statement_boost": 0.5,
+    "proof_penalty": 0.5,
+    "rerank_kind_weight": 0.3
+  },
+  "context": {
+    "max_context_tokens": 1800,
+    "max_block_chars": 1600,
+    "max_citations": 3
+  },
+  "llm": {
+    "mode": "final",
+    "second_pass": true,
+    "repair_on_parse_fail": true,
+    "max_tokens_per_call": 900,
+    "min_tokens_per_call": 256,
+    "token_margin": 96,
+    "timeout_s": 180
+  },
+  "limits": {
+    "max_calls": 4,
+    "max_input_total": 16384,
+    "max_output_total": 4096,
+    "max_request_total": 8192
+  },
+  "presets": {
+    "no_context": {
+      "llm": {
+        "mode": "no_context",
+        "second_pass": false,
+        "repair_on_parse_fail": false
+      }
+    },
+    "single": {
+      "_comment": "Простой baseline (его mean_cost = C_ref). Все параметры заданы явно и не зависят от корня конфига; промпт — prompts.SYSTEM_BASELINE.",
+      "llm": {
+        "mode": "single",
+        "second_pass": false,
+        "repair_on_parse_fail": false
+      },
+      "retrieval": {
+        "use_dense": false,
+        "option_queries": false,
+        "use_reranker": false,
+        "ref_expansion": false,
+        "neighbors_for_top": 0,
+        "ctx_blocks": 5,
+        "bm25_k1": 1.5,
+        "bm25_b": 0.75,
+        "topk_per_query": 40,
+        "rrf_k": 60,
+        "w_bm25": 1.0,
+        "statement_boost": 0.0,
+        "proof_penalty": 0.0,
+        "rerank_kind_weight": 0.0
+      },
+      "context": {
+        "max_context_tokens": 2600,
+        "max_block_chars": 1600,
+        "max_citations": 3
+      }
+    },
+    "abl_no_math": {
+      "index": {
+        "math_norm": false
+      }
+    },
+    "abl_no_rerank": {
+      "retrieval": {
+        "use_reranker": false
+      }
+    },
+    "abl_no_adaptive": {
+      "llm": {
+        "second_pass": false,
+        "repair_on_parse_fail": false
+      }
+    }
+  },
+  "runtime": "runtime.json"
+}

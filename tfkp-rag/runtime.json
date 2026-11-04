@@ -1,0 +1,39 @@
+{
+  "_README": "Описание окружения LLM. Комплект к заданию не выдан, файл составлен самостоятельно. Блок generation — единственный источник параметров генерации (predict.py читает его отсюда). Менять только до финальных прогонов и одинаково для всех экспериментов.",
+  "model": {
+    "name": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "served_model_name": "qwen3.5-4b"
+  },
+  "serving": {
+    "engine": "llama.cpp llama-server (OpenAI-compatible), локально, Metal",
+    "engine_version": "0.8.0-dev (build 12098, commit 149f5641b), релиз llama-b12098-bin-macos-arm64.tar.gz, sha256 73371d09105a776f8025c9b4a9634865adfd31653aa5819a5f07c3f7822221b2",
+    "hardware": "Apple M1 (MacBook Pro), 8 ГБ унифицированной памяти, macOS 15 (Darwin 24.6.0); LLM на GPU через Metal",
+    "gguf_repo": "unsloth/Qwen3.5-4B-GGUF",
+    "gguf_revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "quantization_note": "Q8_0 при ≥16 ГБ RAM/унифицированной памяти или ≥8 ГБ VRAM; иначе Q4_K_M. Здесь 8 ГБ -> Q4_K_M (Qwen3.5-4B-Q4_K_M.gguf, 2.55 ГиБ). Одна квантизация для всех экспериментов.",
+    "ctx_size": 8192,
+    "gpu_layers": 99,
+    "port": 8000,
+    "base_url": "http://127.0.0.1:8000/v1"
+  },
+  "thinking": false,
+  "generation": {
+    "temperature": 0.0,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "seed": 42,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "generation_notes": "temperature 0 (жадное декодирование): на 15 dev-вопросах сэмплирование с 0.7 давало шум, сравнимый с разницей между конфигурациями, а сравнение экспериментов должно отражать изменения системы, а не случайность. Остальное — рекомендации Qwen для non-thinking: top_p 0.8, top_k 20, min_p 0 (при temperature 0 они не влияют). presence_penalty 0.0 вместо рекомендованных 1.5, потому что ответ — JSON и формулы с повторяющимися токенами. seed фиксирован. Параметры одинаковы во всех экспериментах.",
+  "resources": {
+    "retrieval_device": "cpu",
+    "ram_limit_gb": 8,
+    "llm_timeout_s": 180
+  }
+}

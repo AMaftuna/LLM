@@ -1,0 +1,6 @@
+name,answer_accuracy,Q,mean_input_tokens,mean_output_tokens,mean_llm_calls,mean_cost,median_latency_ms
+no_context,0.6667,,250.7,181.9,1,1234.5,11340
+rag_single,0.8,0.7422,2001.9,377.6,1,3768.3,22367
+final,0.8,0.7503,1666.1,354,1,3338.1,51190
+ablation_no_formula_norm,0.8667,0.8232,1907.9,337.5,1.067,3531.1,53787
+ablation_no_reranker,0.8667,0.7801,1641.7,342.3,1,3267.1,25920

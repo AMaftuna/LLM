@@ -1,0 +1,19 @@
+# не загружать: индекс, веса, корпус, окружение, кэши, ключи, большие логи
+index/
+work/
+data/
+hf_cache/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.debug.jsonl
+mock_requests.log
+corpus.jsonl
+dev_questions.jsonl
+dev_gold.jsonl
+docs/
+logs/
+tools/
+.DS_Store

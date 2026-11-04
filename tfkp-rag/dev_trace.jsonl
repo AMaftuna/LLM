@@ -1,0 +1,15 @@
+{"id": "q_001", "llm_calls": 1, "input_tokens": 1595, "output_tokens": 359, "elapsed_ms": 58121, "retrieved_block_ids": ["b_0039", "b_0307", "b_0114", "b_0310"]}
+{"id": "q_002", "llm_calls": 1, "input_tokens": 1846, "output_tokens": 260, "elapsed_ms": 50866, "retrieved_block_ids": ["b_0043", "b_0129", "b_0112", "b_0061"]}
+{"id": "q_003", "llm_calls": 1, "input_tokens": 1424, "output_tokens": 285, "elapsed_ms": 50553, "retrieved_block_ids": ["b_0489", "b_0505", "b_0039", "b_0492"]}
+{"id": "q_004", "llm_calls": 1, "input_tokens": 1848, "output_tokens": 314, "elapsed_ms": 58417, "retrieved_block_ids": ["b_0114", "b_0301", "b_0172", "b_0174"]}
+{"id": "q_005", "llm_calls": 1, "input_tokens": 1495, "output_tokens": 900, "elapsed_ms": 87288, "retrieved_block_ids": ["b_0112", "b_0114", "b_0447", "b_0109"]}
+{"id": "q_006", "llm_calls": 1, "input_tokens": 1479, "output_tokens": 423, "elapsed_ms": 63104, "retrieved_block_ids": ["b_0118", "b_0221", "b_0117", "b_0100"]}
+{"id": "q_007", "llm_calls": 1, "input_tokens": 1237, "output_tokens": 278, "elapsed_ms": 46487, "retrieved_block_ids": ["b_0159", "b_0153", "b_0219", "b_0221"]}
+{"id": "q_008", "llm_calls": 1, "input_tokens": 1501, "output_tokens": 309, "elapsed_ms": 49038, "retrieved_block_ids": ["b_0129", "b_0109", "b_0115", "b_0126", "b_0106"]}
+{"id": "q_009", "llm_calls": 1, "input_tokens": 1500, "output_tokens": 328, "elapsed_ms": 52100, "retrieved_block_ids": ["b_0489", "b_0505", "b_0061", "b_0058"]}
+{"id": "q_010", "llm_calls": 1, "input_tokens": 2136, "output_tokens": 223, "elapsed_ms": 51190, "retrieved_block_ids": ["b_0138", "b_0474", "b_0194", "b_0134", "b_0186"]}
+{"id": "q_011", "llm_calls": 1, "input_tokens": 1374, "output_tokens": 257, "elapsed_ms": 47038, "retrieved_block_ids": ["b_0139", "b_0140", "b_0301", "b_0341"]}
+{"id": "q_012", "llm_calls": 1, "input_tokens": 2147, "output_tokens": 596, "elapsed_ms": 76098, "retrieved_block_ids": ["b_0138", "b_0481", "b_0474", "b_0470", "b_0477"]}
+{"id": "q_013", "llm_calls": 1, "input_tokens": 1792, "output_tokens": 238, "elapsed_ms": 48112, "retrieved_block_ids": ["b_0301", "b_0138", "b_0103", "b_0228"]}
+{"id": "q_014", "llm_calls": 1, "input_tokens": 1404, "output_tokens": 220, "elapsed_ms": 44527, "retrieved_block_ids": ["b_0159", "b_0153", "b_0104", "b_0219"]}
+{"id": "q_015", "llm_calls": 1, "input_tokens": 2213, "output_tokens": 320, "elapsed_ms": 51915, "retrieved_block_ids": ["b_0072", "b_0301", "b_0413", "b_0075", "b_0070"]}

@@ -1,0 +1,15 @@
+# Верхнеуровневые зависимости. requirements.txt (точные версии, включая транзитивные)
+# получается так, в ЧИСТОМ окружении Python 3.11:
+#   python3.11 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements.in
+#   pip freeze > requirements.txt
+#   и вручную добавить первой строкой requirements.txt строку --extra-index-url ниже
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch          # CPU-сборка (поиск/эмбеддинги/rerank — только CPU)
+sentence-transformers
+huggingface_hub
+tokenizers
+numpy
+requests
+snowballstemmer
+pymupdf        # только для scripts/make_corpus.py
