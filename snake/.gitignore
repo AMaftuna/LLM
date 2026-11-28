@@ -1,0 +1,33 @@
+# Local builds and simulator output
+/snake
+/snake-backup
+/snake-next
+/bench.txt
+*.test
+*.prof
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+/tmp/
+
+# Local credentials and tunnel configuration
+.env
+.env.*
+.tokens
+.tokens.*
+.token
+tokens/
+secrets/
+credentials/
+credentials.json
+secrets.json
+secrets.yml
+secrets.yaml
+*.token
+*.secret
+*.pem
+*.key
+ngrok.yml
+ngrok.yaml
