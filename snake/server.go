@@ -7,6 +7,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 )
 
@@ -25,11 +26,17 @@ type apiSnake struct {
 
 type apiGame struct {
 	Game struct {
+		ID      string `json:"id"`
 		Map     string `json:"map"`
+		Mode    string `json:"mode"`
+		Source  string `json:"source"`
 		Ruleset struct {
 			Name     string `json:"name"`
 			Settings struct {
 				HazardDamagePerTurn *int `json:"hazardDamagePerTurn"`
+				Royale              struct {
+					ShrinkEveryNTurns int `json:"shrinkEveryNTurns"`
+				} `json:"royale"`
 			} `json:"settings"`
 		} `json:"ruleset"`
 		Timeout int `json:"timeout"`
@@ -202,52 +209,86 @@ func budgetFor(g *apiGame) time.Duration {
 	return time.Duration(ms) * time.Millisecond
 }
 
-func chooseMove(g *apiGame, start time.Time, quick bool) (string, int, int) {
-	env, st := build(g)
-	if env == nil {
-		return fallbackMove(g), 0, 0
+// Keep each mode on the validated baseline until its candidate is selected.
+var enabledModes = [4]bool{true, false, true, true}
+
+func liveBudget(g *apiGame, start time.Time, active int) searchBudget {
+	full := budgetFor(g)
+	active = max(1, active)
+	wall := full * 2 / time.Duration(active+1)
+	return searchBudget{deadline: start.Add(wall), nodes: 64000 / active}
+}
+
+func variantMove(g *apiGame, mode gameMode, budget searchBudget, candidate bool) (int, int, int) {
+	if !candidate {
+		return (DuelStrategy{Params: Tuned}).move(g, budget)
 	}
-	en := Engine{env: env, P: Tuned, deadline: start.Add(budgetFor(g)), maxNodes: 64000}
-	if quick {
-		en.maxDepth, en.maxNodes = 1, 24
+	if mode == duels {
+		return (DuelStrategy{Params: duelParams, Refutations: true}).move(g, budget)
 	}
-	m, _ := en.Search(st)
-	return dirName[m], en.Depth, en.nodes
+	b, s := buildArena(g, mode)
+	if b == nil {
+		return (DuelStrategy{Params: Tuned}).move(g, budget)
+	}
+	switch mode {
+	case constrictor:
+		return (ConstrictorStrategy{Params: constrictorParams}).move(b, s, budget)
+	case royale:
+		return (RoyaleStrategy{royaleParams}).move(b, s, budget)
+	default:
+		return (StandardStrategy{standardParams}).move(b, s, budget)
+	}
 }
 
 func handler() http.Handler {
 	mux := http.NewServeMux()
-	searchSlot := make(chan struct{}, 1)
+	tracker := modeTracker{games: make(map[string]trackedGame)}
+	var searching atomic.Int32
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{
 			"apiversion": "1", "author": "maftuna", "color": "#e8590c",
-			"head": "evil", "tail": "bolt", "version": "2.0",
+			"head": "evil", "tail": "bolt", "version": "3.0",
 		})
 	})
-	ok := func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) }
-	mux.HandleFunc("/start", ok)
-	mux.HandleFunc("/end", ok)
+	decode := func(w http.ResponseWriter, r *http.Request, g *apiGame) bool {
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(g); err != nil {
+			http.Error(w, "bad request", http.StatusBadRequest)
+			return false
+		}
+		return true
+	}
+	mux.HandleFunc("/start", func(w http.ResponseWriter, r *http.Request) {
+		var g apiGame
+		if decode(w, r, &g) {
+			tracker.mode(&g, true, time.Now())
+			w.WriteHeader(http.StatusOK)
+		}
+	})
+	mux.HandleFunc("/end", func(w http.ResponseWriter, r *http.Request) {
+		var g apiGame
+		if decode(w, r, &g) {
+			tracker.end(g.Game.ID)
+			w.WriteHeader(http.StatusOK)
+		}
+	})
 	mux.HandleFunc("/move", func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		var g apiGame
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&g); err != nil {
-			http.Error(w, "bad request", http.StatusBadRequest)
+		if !decode(w, r, &g) {
 			return
 		}
-		quick := false
-		select {
-		case searchSlot <- struct{}{}:
-			defer func() { <-searchSlot }()
-		default:
-			quick = true
-		}
-		mv, depth, nodes := chooseMove(&g, start, quick)
+		mode := tracker.mode(&g, false, start)
+		active := int(searching.Add(1))
+		defer searching.Add(-1)
+		budget := liveBudget(&g, start, active)
+		move, depth, nodes := variantMove(&g, mode, budget, enabledModes[mode])
 		if os.Getenv("VERBOSE") != "" {
-			log.Printf("turn %d move=%s depth=%d nodes=%d took=%v", g.Turn, mv, depth, nodes, time.Since(start))
+			log.Printf("turn %d mode=%s active=%d move=%s depth=%d nodes=%d took=%v",
+				g.Turn, modeNames[mode], active, dirName[move], depth, nodes, time.Since(start))
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"move": mv})
+		json.NewEncoder(w).Encode(map[string]string{"move": dirName[move]})
 	})
 	return mux
 }

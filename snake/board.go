@@ -25,6 +25,7 @@ type Env struct {
 	W, H, N      int
 	Nb           [256][4]int16 // up, down, left, right; -1 = wall
 	Center       [256]int16
+	Colour       [256]uint8
 	Haz          Bits
 	HazDmg       int
 	Wrap         bool
@@ -43,6 +44,7 @@ func NewEnv(w, h int, wrap bool) *Env {
 	dy := [4]int{1, -1, 0, 0}
 	for c := 0; c < e.N; c++ {
 		x, y := c%w, c/w
+		e.Colour[c] = uint8((x + y) & 1)
 		if !wrap {
 			e.Center[c] = int16(abs(2*x-w+1) + abs(2*y-h+1))
 		}

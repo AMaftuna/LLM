@@ -31,19 +31,21 @@ type searchEntry struct {
 	value float64
 	depth int8
 	move  int8
+	reply int8
 	kind  bound
 }
 
 type Engine struct {
-	env      *Env
-	P        Params
-	deadline time.Time
-	maxNodes int
-	maxDepth int
-	nodes    int
-	stopped  bool
-	Depth    int
-	table    *[4096]searchEntry
+	env         *Env
+	P           Params
+	deadline    time.Time
+	maxNodes    int
+	maxDepth    int
+	nodes       int
+	stopped     bool
+	Depth       int
+	table       *[4096]searchEntry
+	refutations bool
 }
 
 func (en *Engine) terminal(s *State) (float64, bool) {
@@ -151,7 +153,7 @@ func (en *Engine) ab(s *State, depth int, alpha, beta float64) (float64, int) {
 	}
 
 	alpha0, beta0 := alpha, beta
-	preferred := -1
+	preferred, refutation := -1, -1
 	var slot *searchEntry
 	var key uint64
 	if en.table != nil {
@@ -159,6 +161,7 @@ func (en *Engine) ab(s *State, depth int, alpha, beta float64) (float64, int) {
 		slot = &en.table[key&uint64(len(en.table)-1)]
 		if slot.depth > 0 && slot.key == key {
 			preferred = int(slot.move)
+			refutation = int(slot.reply)
 			if int(slot.depth) == depth {
 				if slot.kind == exact || (slot.kind == lower && slot.value >= beta) ||
 					(slot.kind == upper && slot.value <= alpha) {
@@ -174,22 +177,34 @@ func (en *Engine) ab(s *State, depth int, alpha, beta float64) (float64, int) {
 	nt := en.env.moves(s, 1, &occupied, &theirs)
 	en.order(s, 0, mine[:nm], &occupied, preferred)
 	en.order(s, 1, theirs[:nt], &occupied, -1)
-	best, bestMove := -infinity, mine[0]
+	best, bestMove, bestReply := -infinity, mine[0], theirs[0]
 	for _, move := range mine[:nm] {
-		worst := infinity
-		for _, reply := range theirs[:nt] {
+		worst, worstReply := infinity, theirs[0]
+		replies := theirs
+		if en.refutations && move == preferred {
+			for i, reply := range replies[:nt] {
+				if reply == refutation {
+					copy(replies[1:i+1], replies[:i])
+					replies[0] = reply
+					break
+				}
+			}
+		}
+		for _, reply := range replies[:nt] {
 			child := en.env.Step(s, [2]int{move, reply})
 			v, _ := en.ab(&child, depth-1, alpha, min(beta, worst))
 			if en.stopped {
 				return 0, -1
 			}
-			worst = min(worst, v)
+			if v < worst {
+				worst, worstReply = v, reply
+			}
 			if worst <= alpha {
 				break
 			}
 		}
 		if worst > best {
-			best, bestMove = worst, move
+			best, bestMove, bestReply = worst, move, worstReply
 		}
 		alpha = max(alpha, best)
 		if alpha >= beta {
@@ -205,7 +220,7 @@ func (en *Engine) ab(s *State, depth int, alpha, beta float64) (float64, int) {
 		case best >= beta0:
 			kind = lower
 		}
-		*slot = searchEntry{key: key, depth: int8(depth), move: int8(bestMove), kind: kind, value: best}
+		*slot = searchEntry{key: key, depth: int8(depth), move: int8(bestMove), reply: int8(bestReply), kind: kind, value: best}
 	}
 	return best, bestMove
 }
