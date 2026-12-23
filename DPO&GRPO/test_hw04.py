@@ -32,6 +32,15 @@ class Tests(unittest.TestCase):
         forbidden = {r["question"] for s in ("dev", "test_inputs") for r in read(ROOT / f"data/{s}.jsonl")}
         self.assertFalse({r["question"] for r in rows} & forbidden)
 
+    def test_jsonl_unicode(self):
+        from predict import read as read_inputs
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.jsonl"
+            rows = [{"id":"one","question":"A\u2028B\u2029C"}, {"id":"two","question":"D"}]
+            path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n")
+            self.assertEqual(read_inputs(path), rows)
+            self.assertEqual(read(path), rows)
+
     def test_pairs(self):
         from train import pairs_from, reward
         samples = [dict(id="a", texts=["3", "#### 4", "#### 3", "solution\n#### 3.0"]),

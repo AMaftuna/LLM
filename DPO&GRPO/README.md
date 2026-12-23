@@ -2,6 +2,9 @@
 
 **Абдуллоева Мафтуна · М05-512д · МФТИ**
 
+**Итоговый адаптер —** [Maftuna09/qwen3.5-0.8b-dpo](https://huggingface.co/Maftuna09/qwen3.5-0.8b-dpo) 
+[Maftuna09/qwen3.5-0.8b-grpo](https://huggingface.co/Maftuna09/qwen3.5-0.8b-grpo)
+
 [Условие](https://github.com/Dustin-RS/LLM_MIPT/tree/mipt_26f/homeworks/hw04_dpo_grpo) · [Отчёт](report.md) · [Эксперименты](experiments.csv) · [Ноутбук](HW04_T4.ipynb)
 
 **База на M1** — 127 из 300 (42,33%), в среднем 89,93 токена. При отсечении после 80 токенов верно 73 из 300 (24,33%). [Проверенные ответы базы](dev_answers_mps.jsonl) · [Проверка чисел из отчёта](check_local.py).

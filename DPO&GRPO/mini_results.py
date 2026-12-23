@@ -127,7 +127,7 @@ def plot():
     fig.tight_layout()
     fig.savefig("pilots/mini_curve.png",dpi=150)
     plt.close(fig)
-    if not Path("work/colab/metrics.json").exists():
+    if not Path("metrics.json").exists():
         Path("reward_curve.png").write_bytes(Path("pilots/mini_curve.png").read_bytes())
 
 

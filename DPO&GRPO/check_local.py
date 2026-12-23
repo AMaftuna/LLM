@@ -10,7 +10,7 @@ from verify import check, read
 
 def main():
     refs = read("data/dev.jsonl")
-    with open("experiments.csv", encoding="utf8") as f:
+    with open("pilots/experiments.csv", encoding="utf8") as f:
         table = {r["name"]:r for r in csv.DictReader(f)}
     files = ["equations","steps","mps","limit80","mini_dpo","mini_grpo"]
     for name in files:

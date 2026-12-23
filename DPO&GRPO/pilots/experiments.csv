@@ -1,0 +1,8 @@
+name,method,generations,train_minutes,dev_accuracy,mean_answer_tokens
+equations_dev16,base,0,0,0.06250000,54.06250
+steps_dev16,base,0,0,0.31250000,91.18750
+mps_dev300,base,0,0,0.42333333,89.92667
+limit80_dev300,base,0,0,0.24333333,70.82000
+mini_base_dev48,base,0,0,0.35416667,91.81250
+mini_dpo_dev48,dpo,16,0.99687,0.37500000,93.39583
+mini_grpo_dev48,grpo,16,1.68539,0.35416667,91.08333

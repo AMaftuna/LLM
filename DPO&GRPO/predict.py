@@ -20,7 +20,9 @@ SOLUTION = "His friend pays 200 * 0.25 = 50 dollars.\nJames pays 200 - 50 = 150 
 
 
 def read(path):
-    rows = [json.loads(s) for s in Path(path).read_text(encoding="utf8").split("\n") if s.strip()]
+    # В tr_4994 внутри вопроса встречается U+2028. Разделитель JSONL — только LF.
+    lines = Path(path).read_text(encoding="utf8").split("\n")
+    rows = [json.loads(line) for line in lines if line.strip()]
     if not rows or len({r["id"] for r in rows}) != len(rows):
         raise ValueError(f"Пустой файл или повтор id в {path}")
     return rows

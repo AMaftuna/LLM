@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 from fetch_data import fetch
-from local_results import render
+from audit import collect
 from score import score
 from verify import check, read
 
@@ -109,7 +109,9 @@ def restore(path):
         tmp = filename.with_suffix(filename.suffix+".tmp")
         tmp.write_bytes(blob)
         tmp.replace(filename)
-    render()
+    if all(f"test_answers_{name}.jsonl" in {str(p) for p in writes} for name in ("base","dpo","grpo")):
+        Path("experiments.csv").write_bytes(writes[target/"experiments.csv"])
+        collect(path)
     print("Материалы проверены и добавлены. Адаптеры исключены из Git.")
 
 
