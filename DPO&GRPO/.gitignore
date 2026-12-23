@@ -1,0 +1,27 @@
+data/
+work/
+adapters/
+*.zip
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.part
+*.tmp
+.env*
+.venv*/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+.local/
+# Разрешены только два небольших LoRA для воспроизведения мини-эксперимента.
+!adapters/
+adapters/*
+!adapters/mini_dpo/
+!adapters/mini_grpo/
+adapters/mini_*/*
+!adapters/mini_dpo/adapter_config.json
+!adapters/mini_dpo/adapter_model.safetensors
+!adapters/mini_grpo/adapter_config.json
+!adapters/mini_grpo/adapter_model.safetensors

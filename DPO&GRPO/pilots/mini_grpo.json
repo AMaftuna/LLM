@@ -1,0 +1,122 @@
+{
+  "device": "mps",
+  "generations": 16,
+  "steps": 2,
+  "seconds": 101.12359516695142,
+  "gib": 3.2012176513671875,
+  "trainable": 159744,
+  "nonzero_B": 110592,
+  "rewards": [
+    {
+      "step": 1,
+      "ids": [
+        "tr_1792",
+        "tr_1792",
+        "tr_1792",
+        "tr_1792",
+        "tr_0245",
+        "tr_0245",
+        "tr_0245",
+        "tr_0245"
+      ],
+      "rewards": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 2,
+      "ids": [
+        "tr_6034",
+        "tr_6034",
+        "tr_6034",
+        "tr_6034",
+        "tr_2254",
+        "tr_2254",
+        "tr_2254",
+        "tr_2254"
+      ],
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "loss": 2.2351741790771484e-08,
+      "grad_norm": 0.12381156533956528,
+      "learning_rate": 0.0001,
+      "num_tokens": 1946.0,
+      "completions/mean_length": 77.75,
+      "completions/min_length": 42.0,
+      "completions/max_length": 112.0,
+      "completions/clipped_ratio": 0.25,
+      "completions/mean_terminated_length": 66.33333587646484,
+      "completions/min_terminated_length": 42.0,
+      "completions/max_terminated_length": 107.0,
+      "rewards/acc/mean": 0.125,
+      "rewards/acc/std": 0.3535533845424652,
+      "reward": 0.125,
+      "reward_std": 0.3535533845424652,
+      "frac_reward_zero_std": 0.5,
+      "entropy": 0.34584267251193523,
+      "clip_ratio/low_mean": 0.0,
+      "clip_ratio/high_mean": 0.0,
+      "clip_ratio/region_mean": 0.0,
+      "clip_ratio/low_min": 0.0,
+      "clip_ratio/high_max": 0.0,
+      "step_time": 28.786691124085337,
+      "epoch": 0.5,
+      "step": 1
+    },
+    {
+      "loss": 0.0,
+      "grad_norm": 0.17325468361377716,
+      "learning_rate": 0.0001,
+      "num_tokens": 3756.0,
+      "completions/mean_length": 66.75,
+      "completions/min_length": 19.0,
+      "completions/max_length": 112.0,
+      "completions/clipped_ratio": 0.25,
+      "completions/mean_terminated_length": 51.66666793823242,
+      "completions/min_terminated_length": 19.0,
+      "completions/max_terminated_length": 76.0,
+      "rewards/acc/mean": 0.25,
+      "rewards/acc/std": 0.4629100561141968,
+      "reward": 0.25,
+      "reward_std": 0.4629100561141968,
+      "frac_reward_zero_std": 0.5,
+      "entropy": 0.5261565409600735,
+      "clip_ratio/low_mean": 0.0,
+      "clip_ratio/high_mean": 0.0,
+      "clip_ratio/region_mean": 0.0,
+      "clip_ratio/low_min": 0.0,
+      "clip_ratio/high_max": 0.0,
+      "step_time": 28.814353873953223,
+      "epoch": 1.0,
+      "step": 2
+    },
+    {
+      "train_runtime": 100.9201,
+      "train_samples_per_second": 0.159,
+      "train_steps_per_second": 0.02,
+      "total_flos": 0.0,
+      "train_loss": 1.1175870895385742e-08,
+      "epoch": 1.0,
+      "step": 2
+    }
+  ]
+}

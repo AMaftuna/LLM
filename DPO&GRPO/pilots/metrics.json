@@ -1,0 +1,61 @@
+{
+  "equations": {
+    "n": 16,
+    "correct": 1,
+    "mean_tokens": 54.0625,
+    "format_share": 0.8125,
+    "bare": [
+      "d_0006"
+    ],
+    "multiple": [],
+    "copies": [],
+    "bare_correct": 0
+  },
+  "steps": {
+    "n": 16,
+    "correct": 5,
+    "mean_tokens": 91.1875,
+    "format_share": 0.875,
+    "bare": [],
+    "multiple": [],
+    "copies": [],
+    "bare_correct": 0
+  },
+  "mps": {
+    "n": 300,
+    "correct": 127,
+    "mean_tokens": 89.92666666666666,
+    "format_share": 0.9333333333333333,
+    "bare": [],
+    "multiple": [],
+    "copies": [
+      "d_0020",
+      "d_0095"
+    ],
+    "bare_correct": 0,
+    "seconds": 845.347022715956,
+    "max_sampled_driver_gib": 3.161224365234375
+  },
+  "limit80": {
+    "n": 300,
+    "correct": 73,
+    "mean_tokens": 70.82,
+    "format_share": 0.48,
+    "bare": [],
+    "multiple": [],
+    "copies": [
+      "d_0020",
+      "d_0095"
+    ],
+    "bare_correct": 0,
+    "vs_long": {
+      "only_new": 55,
+      "only_base": 1,
+      "p_value": 1.582067810090848e-15,
+      "delta": 0.18
+    },
+    "lost": [
+      "d_0004"
+    ]
+  }
+}
