@@ -1,0 +1,12 @@
+# Для Colab T4 сохранены версии курса. Apple Silicon использует requirements-mac.txt.
+# torch берётся тот, что уже стоит в Colab (в прогоне преподавателей 2.14.1).
+transformers==5.27.0
+trl==1.19.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+bitsandbytes==0.50.2
+# Быстрые ядра для слоёв Gated DeltaNet. При первом запуске они компилируются около двух минут.
+fla-core==0.6.1
+# Та же токенизация, что и при локальной проверке полного train.
+tokenizers==0.23.3
